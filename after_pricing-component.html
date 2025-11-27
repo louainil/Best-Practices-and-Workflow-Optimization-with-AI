@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pricing Card Component Demo</title>
+</head>
+<body style="font-family:system-ui,Segoe UI,Roboto,Arial;background:#f3f4f6;padding:24px;">
+
+<script type="module">
+  import './components_pricing-card.js';
+
+  // Listen for custom event from the component
+  window.addEventListener('start-trial', (e) => {
+    const d = e.detail || {};
+    alert(`Start trial clicked for ${d.title || 'plan'} — ${d.price || ''}`);
+  });
+</script>
+
+<h2>Reusable Pricing Card Component</h2>
+
+<!-- Using attributes -->
+<pricing-card title="Basic Plan" price="$9.99 / month" features="1 GB Storage,Basic Support,All Core Features" button-text="Start Trial"></pricing-card>
+
+<br/>
+
+<!-- Using inner <li> fallback -->
+<p>Another card using declarative list:</p>
+<p>
+<pricing-card title="Pro" price="$19.99 / month" button-text="Try Pro">
+  <ul>
+    <li>5 GB Storage</li>
+    <li>Priority Support</li>
+    <li>Advanced Features</li>
+  </ul>
+</pricing-card>
+</p>
+
+</body>
+</html>
